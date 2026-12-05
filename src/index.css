@@ -80,6 +80,7 @@ h1 {
   @media (max-width: 1024px) {
     font-size: 36px;
     margin: 20px 0;
+    line-height: 1.5;
   }
 }
 h2 {
@@ -108,4 +109,64 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+}
+
+/* Gives Browse photos matching frames without cropping them. */
+.vehicle-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  background-color: #f3f4f6;
+  border-radius: 8px;
+  transition: transform 180ms ease;
+}
+
+/*lift the photo sligtly when the pointer movers over it*/
+@media (hover: hover) {
+  .vehicle-card img:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/*start with one column and then add more columns as the screen gets bigger*/
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+/*adds colmns when there is  enough room to compare cards side by side*/ 
+@media (min-width: 640px) {
+  .vehicle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Fits all four vehicles in one row on wide browser windows. */
+@media (min-width: 1280px) {
+  .vehicle-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Spaces out the filters and lets them wrap on narrow screens. */
+.vehicle-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+
+/*places each label directly above its own control*/
+.vehicle-filters label {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+}
+
+/* Gives the page breathing room without crowding narrow screens. */
+main {
+  padding-inline: clamp(12px, 3vw, 32px);
 }

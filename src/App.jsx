@@ -31,7 +31,8 @@ function App() {
 
       <section>
         <h2>Available Vehicles</h2>
-
+         
+         <div className="vehicle-filters">
         <label>
           Vehicle Type: {""}
           <select value={selectedType} 
@@ -43,10 +44,10 @@ function App() {
         </label>
 
         <label>
-          Min Weekly Price: {""}
+          Min Weekly Price ($): {""}
           <input
             type="number"
-            placeholder="Enter minimum weekly price"
+            /* left this as an option as i may include this later, placeholder="Enter minimum weekly price"*/
             min="0"
             value={minWeeklyPrice}
             onChange={(event) => setMinWeeklyPrice(event.target.value)}
@@ -57,20 +58,25 @@ function App() {
           Max Weekly Price ($): {""}
           <input
             type="number"
-            placeholder="Enter maximum weekly price"
+
+
+            /* left this as an option as i may include this later,placeholder="Enter maximum weekly price"*/
             value={maxWeeklyPrice}
             onChange={(event) => setMaxWeeklyPrice(event.target.value)}
           />
         </label>
+        </div>
 
         {visibleVehicles.length === 0 && (
           <p>No vehicles match your current filters. Try adjusting your price range.</p>
         )}
+        <div className="vehicle-grid">
 
         {/* Turns each vehicle that passed the filters into a VehicleCard. */}
         {visibleVehicles.map((vehicle) => (
           <VehicleCard key={vehicle.id} vehicle={vehicle} />
         ))}
+        </div>
       </section>
     </main>
   );

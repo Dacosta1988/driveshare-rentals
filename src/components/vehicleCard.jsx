@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 function VehicleCard({ vehicle }) {
   return (
-    <article>
+    <article className="vehicle-card">
 
         {/* Displays the first image of the vehicle, which is the main image of the vehicle. */}
         <img src={vehicle.images[0]} 
