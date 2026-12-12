@@ -1,9 +1,12 @@
 // Imports the vehicle data and reuseable VehicleCard component
 import {useState} from "react";
-import vehicles from "./data/vehicles";
-import VehicleCard from "./components/vehicleCard";
 
-function App() {
+import VehicleCard from "./components/vehicleCard";
+import VehicleForm from "./components/VehicleForm";
+import {NavLink} from "react-router-dom";
+
+
+function App({ vehicles, setVehicles, isOwnerView }) {
 
   //Remembers the driver's selected vehicle type. "All" starts with every type.
   const [selectedType, setSelectedType] = useState("All");
@@ -13,6 +16,11 @@ function App() {
   const [maxWeeklyPrice, setMaxWeeklyPrice] = useState("");
  const [minWeeklyPrice, setMinWeeklyPrice] = useState("");
 
+     // null means no vehicle is being edited.
+   const [editVehicleId, setEditVehicleId] = useState(null);
+   const [pendingDeleteId, setPendingDeleteId] = useState(null);
+   const vehicleToEdit = vehicles.find((vehicle) => vehicle.id === editVehicleId);
+  
 
   // Check whether each car matches the type and price filters. These belong inside .filter() because they’re calculated separately for each car.
   const visibleVehicles = vehicles.filter((vehicle) => {
@@ -23,10 +31,46 @@ function App() {
 
     return matchesType && matchesPrice;
   });
+     
+   function addVehicle(listing) {
+    // Adds the new vehicle to the list of vehicles.
+    setVehicles((currentVehicles) => {
+      const nextId = Math.max(0, ...currentVehicles.map((car) => car.id)) + 1;
+      return [...currentVehicles, {...listing, id: nextId}];
+    });
+  }
+    
+  function updateVehicle(vehicleId, changes) {
+    // Updates the vehicle in the list of vehicles.
+    setVehicles((currentVehicles) => 
+      currentVehicles.map((vehicle) => 
+        vehicle.id === vehicleId ?
+         {...vehicle, ...changes, id: vehicleId} 
+         : vehicle
+      )
+    );
+  }
+    
+  function deleteVehicle(vehicleId) {
+  setVehicles((currentVehicles) =>
+    currentVehicles.filter((vehicle) => vehicle.id !== vehicleId)
+  );
+
+  if (editVehicleId === vehicleId) {
+    setEditVehicleId(null);
+  }
+}
 
   return (
     <main>
       <h1>DriveShare Rentals</h1>
+      <nav aria-label="Main navigation">
+        <NavLink to="/" end>Browse Rentals</NavLink>
+        {" | "}
+        <NavLink to="/manage">Manage Listings</NavLink>
+      </nav>
+
+
       <p>Find a reliable car for rideshare work.</p>
 
       <section>
@@ -74,15 +118,62 @@ function App() {
 
         {/* Turns each vehicle that passed the filters into a VehicleCard. */}
         {visibleVehicles.map((vehicle) => (
-          <VehicleCard key={vehicle.id} vehicle={vehicle} />
+
+          <div key={vehicle.id}>
+            <VehicleCard vehicle={vehicle} />
+            {isOwnerView && (
+              <button type="button" onClick={() => setEditVehicleId(vehicle.id)}>
+                Edit Vehicle
+              </button>
+            )}
+
+            {isOwnerView && (
+      pendingDeleteId === vehicle.id ? (
+    <div>
+      <p>Delete this listing?</p>
+      <button type="button" onClick={() => setPendingDeleteId(null)}>
+        Cancel
+      </button>
+      <button type="button" onClick={() => {
+        deleteVehicle(vehicle.id);
+        setPendingDeleteId(null);
+      }}>
+        Confirm Delete
+      </button>
+    </div>
+      ) : (
+    <button type="button" onClick={() => setPendingDeleteId(vehicle.id)}>
+      Delete Vehicle
+    </button>
+     )
+      )}
+          </div>
+        
+
         ))}
         </div>
       </section>
+         
+      {isOwnerView && editVehicleId && (
+        <p>Editing: {vehicleToEdit?.year} {vehicleToEdit?.make} {vehicleToEdit?.model}</p>)}
+       {/* Shows the listing form below the Browse Vehicles section. */}
+      {isOwnerView && (
+        <VehicleForm
+        key={vehicleToEdit?.id ?? "new"}
+          onAddVehicle={addVehicle}
+          onUpdateVehicle={(id, changes) => {
+            updateVehicle(id, changes);
+            setEditVehicleId(null);
+          }}
+          vehicleToEdit={vehicleToEdit}  
+        />
+      )}
     </main>
   );
 }
 
 export default App;
+
 
 
 

@@ -1,8 +1,8 @@
 
-import vehicles from "../data/vehicles";
+
 import { Link, useParams } from "react-router-dom";
 
-export default function VehicleDetails() {
+export default function VehicleDetails({ vehicles }) {
   const { vehicleId } = useParams();
   const vehicle = vehicles.find((v) => v.id === Number(vehicleId));
 
