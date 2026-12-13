@@ -3,7 +3,7 @@ import {useState} from "react";
 
 import VehicleCard from "./components/vehicleCard";
 import VehicleForm from "./components/VehicleForm";
-import {NavLink} from "react-router-dom";
+import SiteHeader from "./components/SiteHeader.jsx";
 
 
 function App({ vehicles, setVehicles, isOwnerView }) {
@@ -63,12 +63,7 @@ function App({ vehicles, setVehicles, isOwnerView }) {
 
   return (
     <main>
-      <h1>DriveShare Rentals</h1>
-      <nav aria-label="Main navigation">
-        <NavLink to="/" end>Browse Rentals</NavLink>
-        {" | "}
-        <NavLink to="/manage">Manage Listings</NavLink>
-      </nav>
+     <SiteHeader title="DriveShare Rentals" />
 
 
       <p>Find a reliable car for rideshare work.</p>
